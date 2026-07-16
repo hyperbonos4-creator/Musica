@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Publicidad</title>
+<link rel="icon" href="logo.png" />
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; font-family: system-ui, sans-serif; }
+  #v { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; }
+  #idle {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 18px; color: #6b6f7a;
+    background: radial-gradient(900px 500px at 50% 40%, rgba(176,110,40,.15), transparent 60%), #0e0a06;
+  }
+  #idle img { width: 24vw; max-width: 280px; opacity: .55; }
+  #idle p { font-size: 1.2vw; letter-spacing: .08em; }
+  #idle.hidden { display: none; }
+</style>
+</head>
+<body>
+  <video id="v" autoplay muted playsinline></video>
+  <div id="idle"><img src="logo.png" alt=""><p>SIN PUBLICIDAD CARGADA</p></div>
+  <script src="ad.js"></script>
+</body>
+</html>

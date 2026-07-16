@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Licorera La Chula - Musica</title>
+<link rel="icon" href="logo.png" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <img class="logo" src="logo.png" alt="Licorera La Chula" />
+    <h1>Licorera La Chula</h1>
+    <span class="status"><span id="srvdot" class="dot"></span><span id="srvtxt">Conectando...</span></span>
+    <button class="btn" id="opentv">Abrir pantalla TV</button>
+    <button class="btn primary" id="tvfull">📺 TV pantalla completa</button>
+  </header>
+
+  <div id="netbanner" class="netbanner"></div>
+
+  <main>
+    <!-- Busqueda / Historial / Listas -->
+    <section class="left">
+      <div class="search-bar">
+        <div class="search-input">
+          <input id="q" placeholder="Buscar cancion, artista, video..." autofocus />
+          <button id="qclear" class="qclear" title="Borrar busqueda" style="display:none">✕</button>
+        </div>
+        <button class="btn primary" id="searchbtn">Buscar</button>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" id="tab-results">Resultados</button>
+        <button class="tab" id="tab-history">Historial</button>
+        <button class="tab" id="tab-playlists">Listas</button>
+        <button class="tab" id="tab-ads">Publicidad</button>
+        <button class="tab" id="tab-offline">Offline</button>
+        <button class="btn mini danger" id="clearhist" style="margin-left:auto;display:none">Borrar historial</button>
+      </div>
+
+      <!-- Resultados -->
+      <div class="list" id="results">
+        <div class="empty">Escribi el nombre de una cancion o artista y apreta Buscar.</div>
+      </div>
+
+      <!-- Historial -->
+      <div class="list hidden" id="history">
+        <div class="empty">Todavia no reprodujiste nada.</div>
+      </div>
+
+      <!-- Listas de reproduccion -->
+      <div class="list hidden" id="playlists-wrap">
+        <div class="pl-create">
+          <input id="newpl" placeholder="Nombre de la nueva lista..." />
+          <button class="btn primary" id="createpl">Crear lista</button>
+        </div>
+        <div id="playlists"></div>
+      </div>
+
+      <!-- Publicidad (otra pantalla / negocio) -->
+      <div class="list hidden" id="ads-wrap">
+        <div class="ad-bar">
+          <div class="ad-row">
+            <button class="btn primary" id="ad-add">➕ Agregar videos</button>
+            <button class="btn" id="ad-play">▶︎ Poner en pantalla</button>
+            <button class="btn danger" id="ad-stop">⏹ Detener</button>
+            <span id="ad-status" class="ad-status"></span>
+          </div>
+          <div class="ad-screens-title">Pantalla para la publicidad
+            <button class="btn mini" id="ad-refresh" style="margin-left:8px">Detectar pantallas</button>
+          </div>
+          <div id="ad-screens" class="ad-screens"></div>
+        </div>
+        <div id="ads-list"></div>
+      </div>
+
+      <!-- Offline (canciones descargadas para tocar sin internet) -->
+      <div class="list hidden" id="offline-wrap">
+        <div class="ad-bar">
+          <div class="ad-row">
+            <button class="btn primary" id="off-play">▶︎ Reproducir offline</button>
+            <button class="btn" id="off-shuffle">🔀 Aleatorio</button>
+            <button class="btn danger" id="off-clear">Vaciar todo</button>
+          </div>
+          <div id="off-status" class="ad-status" style="margin-left:0"></div>
+          <input id="off-search" placeholder="Buscar en las descargadas..." />
+          <div style="font-size:12px;color:var(--muted)">Descarga canciones con el boton ⬇ (en Resultados, Historial o Listas) para tenerlas sin internet.</div>
+        </div>
+        <div id="offline-list"></div>
+      </div>
+    </section>
+
+    <!-- Cola + controles -->
+    <section class="right">
+      <div class="sec-title">
+        <span>Cola de reproduccion</span>
+        <button class="btn mini" id="saveq">Guardar como lista</button>
+        <button class="btn mini danger" id="clear">Vaciar</button>
+      </div>
+      <div class="queue" id="queue">
+        <div class="empty">La cola esta vacia.</div>
+      </div>
+      <div class="controls">
+        <div class="now" id="now">Nada sonando</div>
+        <div class="progress">
+          <span id="curtime" class="t">0:00</span>
+          <input type="range" id="seek" min="0" max="100" value="0" step="1" />
+          <span id="durtime" class="t">0:00</span>
+        </div>
+        <div class="toprow">
+          <button class="btn duck" id="duck">🔇 Silencio rapido</button>
+          <button class="btn repeat" id="repeat">🔁 Repetir: Off</button>
+          <button class="btn radio" id="radio">📻 Radio: On</button>
+        </div>
+        <div class="transport">
+          <button class="btn" id="prev" title="Anterior">⏮</button>
+          <button class="btn primary playpause" id="playpause">▶︎ Play</button>
+          <button class="btn" id="next" title="Siguiente">⏭</button>
+        </div>
+        <div class="vol">
+          🔊 <input type="range" id="vol" min="0" max="100" value="80" />
+          <span id="volval" style="width:34px;text-align:right;font-size:12px;color:var(--muted)">80</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal: agregar a lista -->
+  <dialog id="addmodal">
+    <div class="dlg-body">
+      <h3>Agregar a una lista</h3>
+      <div class="dlg-list" id="addmodal-list"></div>
+      <div class="dlg-new">
+        <input id="addmodal-new" placeholder="O crear una lista nueva..." />
+        <button class="btn primary" id="addmodal-create">Crear y agregar</button>
+      </div>
+      <div class="dlg-actions">
+        <button class="btn" id="addmodal-close">Cerrar</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Modal: reproducir lista (orden / aleatorio) -->
+  <dialog id="playmodal">
+    <div class="dlg-body">
+      <h3 id="playmodal-title">Reproducir lista</h3>
+      <div class="dlg-actions" style="justify-content:stretch;flex-direction:column;gap:10px">
+        <button class="btn primary" id="playmodal-order">▶︎ Reproducir en orden</button>
+        <button class="btn" id="playmodal-shuffle">🔀 Reproducir desordenado</button>
+        <button class="btn ghost" id="playmodal-close">Cancelar</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="control.js"></script>
+</body>
+</html>

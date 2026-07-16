@@ -1,0 +1,23 @@
+# Dependencias (se instalan solas con el arranque / npm install)
+node_modules/
+
+# Copia local de Node que descarga el arranque
+node/
+
+# Descargas offline del billar (musica bajada, puede pesar mucho)
+offline/
+
+# Descargador que se baja solo la primera vez
+tools/
+
+# Estado y datos de ejecucion de ESTA PC (historial, listas, volumen...)
+data.json
+playlists.json
+
+# Paquete para llevar (se regenera con Empaquetar)
+BillarMusic.zip
+BillarMusic/
+
+# Configuracion del editor
+.vscode/
+.claude/

@@ -1,0 +1,15 @@
+# Los scripts de Linux DEBEN quedar con finales de linea LF,
+# si no, bash en Debian/Ubuntu falla con "^M: not found".
+*.sh text eol=lf
+
+# Los de Windows en CRLF
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+
+# Binarios: no tocar
+*.png binary
+*.jpg binary
+*.ico binary
+*.m4a binary
+*.zip binary
+*.exe binary

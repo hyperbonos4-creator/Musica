@@ -1,0 +1,16 @@
+{
+  "name": "billar-music",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reproductor de musica/video de YouTube para billar: buscar y reproducir en las TVs, controlado desde la caja.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "express": "5.2.1",
+    "ws": "8.21.0",
+    "youtubei.js": "17.0.1"
+  }
+}
