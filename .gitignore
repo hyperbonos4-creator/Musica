@@ -21,3 +21,6 @@ BillarMusic/
 # Configuracion del editor
 .vscode/
 .claude/
+
+# Token de GitHub (NUNCA subirlo al repo)
+token.txt

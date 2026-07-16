@@ -8,7 +8,7 @@ Sistema para poner musica/videos de YouTube en las TVs del billar y controlarlo
 - Cola de reproduccion: encolás temas y van pasando solos.
 - **Silencio rapido**: un boton (o la tecla **M**) baja el volumen al toque
   cuando tenes que atender, y lo restaura cuando volves.
-- **Repetir**: off / repetir toda la cola / repetir el tema actual.
+- **Repetir**: off / repetir el tema actual.
 - **Modo Offline (sin internet)**: podes DESCARGAR canciones (boton ⬇) para que
   queden guardadas en la PC y sonar aunque se caiga internet. No se descargan
   repetidas. La descarga usa yt-dlp (se baja solo la primera vez).
@@ -232,3 +232,54 @@ de pruebas o de haberlo cerrado mal). Para limpiar:
 
 Con la version actual esto casi no deberia pasar, porque el programa ya evita
 levantarse dos veces y solo deja una pantalla de TV sonando.
+
+## Descargarlo y actualizarlo con Git (GitHub)
+
+El proyecto vive en: **https://github.com/hyperbonos4-creator/Musica**
+
+### Bajarlo en una PC nueva (Linux)
+
+```bash
+cd ~/Escritorio          # o donde lo quieras
+git clone https://github.com/hyperbonos4-creator/Musica.git Billar
+cd Billar
+bash iniciar-la-chula.sh
+```
+
+(Si `git` no esta instalado: `sudo apt install -y git`)
+
+En Windows: instala [Git para Windows](https://git-scm.com/download/win) y corre
+el mismo `git clone` en una terminal; despues doble clic en `Iniciar La Chula.bat`.
+
+### Traer las ultimas actualizaciones (en cualquier PC)
+
+```bash
+cd ~/Escritorio/Billar
+git pull
+```
+
+### Subir cambios al repositorio (con token)
+
+Para **subir** (push) hace falta un token de GitHub (para bajar/clonar no,
+porque el repo es publico). El token NO se guarda en el repo: guardalo en un
+archivo `token.txt` en tu PC (esta ignorado por git, nunca se sube) o tenelo
+anotado aparte.
+
+1. El token se crea/regenera en: GitHub → tu foto → **Settings** →
+   **Developer settings** → **Personal access tokens** → **Fine-grained tokens**.
+   Dale acceso al repo `Musica` con permiso **Contents: Read and write**.
+2. Para subir tus cambios:
+
+   ```bash
+   cd ~/Escritorio/Billar
+   git add <archivos que cambiaste>
+   git commit -m "descripcion del cambio"
+   git push https://TU_TOKEN@github.com/hyperbonos4-creator/Musica.git main
+   ```
+
+   (Reemplaza `TU_TOKEN` por el token completo, el que empieza con `github_pat_...`)
+
+> ⚠️ **Nunca pegues el token dentro de un archivo del repo** (README, scripts,
+> etc.): GitHub escanea los repos publicos y si encuentra un token lo **revoca
+> automaticamente** y bloquea el push. Por eso va solo en el comando o en
+> `token.txt` (que esta en `.gitignore`).
